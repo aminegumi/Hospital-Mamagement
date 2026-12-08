@@ -16,7 +16,7 @@ public class AiAssistantController {
     private TextField inputField;
 
     private final OkHttpClient httpClient = new OkHttpClient();
-    private final String api_key = "Add OpenAI Key here";
+    private final String api_key = System.getenv("OPENAI_API_KEY");
 
     @FXML
     private void handleSend() {
@@ -29,11 +29,21 @@ public class AiAssistantController {
     }
 
     private void sendToOpenAI(String query) {
+        if (api_key == null || api_key.isBlank()) {
+            updateChatArea("AI: API credentials are not configured.");
+            return;
+        }
         MediaType JSON = MediaType.parse("application/json; charset=utf-8");
-        String requestBody = "{"
-                + "\"model\": \"gpt-3.5-turbo\","
-                + "\"messages\": [{\"role\": \"user\", \"content\": \"" + query + "\"}]"
-                + "}";
+        final String requestBody;
+        try {
+            requestBody = new ObjectMapper().writeValueAsString(java.util.Map.of(
+                    "model", "gpt-3.5-turbo",
+                    "messages", java.util.List.of(java.util.Map.of("role", "user", "content", query))
+            ));
+        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+            updateChatArea("AI: Unable to prepare the request.");
+            return;
+        }
 
         RequestBody body = RequestBody.create(requestBody, JSON);
         Request request = new Request.Builder()
