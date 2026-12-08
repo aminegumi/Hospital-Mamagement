@@ -1,69 +1,14 @@
-# Hospital-Mamagement
-JavaFx - JDBC - OpenAI
+# AI-Assisted Hospital Management System
 
-## Add OpenAI key in AiAssistantController.java
+Educational desktop application for hospital management, combining JavaFX, JDBC/MySQL and a basic OpenAI API integration. Not intended for actual patient care or processing real patient data.
 
+## Features
+- Patient, physician, nurse, room, medical record, appointment and billing modules.
+- JavaFX controllers and FXML views, DAO layer and database utilities.
+- Chat interface using OkHttp and an OpenAI API request.
 
-#Architecture
+## Development
+Inspect [pom.xml](pom.xml) and src/main/java/org/clinique/. Configure a local demo database and use environment variables for API credentials. Do not embed keys in source. Setup, database schema and model availability require verification.
 
-.gitignore
-.idea/.gitignore
-.idea/encodings.xml
-.idea/misc.xml
-.idea/uiDesigner.xml
-.idea/vcs.xml
-.mvn/wrapper/maven-wrapper.jar
-.mvn/wrapper/maven-wrapper.properties
-README.md
-lib/mysql-connector-j-9.1.0.jar
-mvnw
-mvnw.cmd
-pom.xml
-src/main/java/module-info.java
-src/main/java/org/clinique/HelloApplication.java
-src/main/java/org/clinique/controller/AdminPanelController.java
-src/main/java/org/clinique/controller/AiAssistantController.java
-src/main/java/org/clinique/controller/AuthenticationController.java
-src/main/java/org/clinique/controller/ChambreController.java
-src/main/java/org/clinique/controller/DashboardController.java
-src/main/java/org/clinique/controller/DossierMedicalController.java
-src/main/java/org/clinique/controller/FactureController.java
-src/main/java/org/clinique/controller/InfirmierController.java
-src/main/java/org/clinique/controller/MedecinController.java
-src/main/java/org/clinique/controller/PatientController.java
-src/main/java/org/clinique/controller/RendezVousController.java
-src/main/java/org/clinique/controller/SettingsController.java
-src/main/java/org/clinique/dao/AdministrateurDAO.java
-src/main/java/org/clinique/dao/ChambreDAO.java
-src/main/java/org/clinique/dao/DossierMedicalDAO.java
-src/main/java/org/clinique/dao/FactureDAO.java
-src/main/java/org/clinique/dao/InfirmierDAO.java
-src/main/java/org/clinique/dao/MedecinDAO.java
-src/main/java/org/clinique/dao/PatientDAO.java
-src/main/java/org/clinique/dao/RendezVousDAO.java
-src/main/java/org/clinique/database/DatabaseUtil.java
-src/main/java/org/clinique/metier/Administrateur.java
-src/main/java/org/clinique/metier/Chambre.java
-src/main/java/org/clinique/metier/DossierMedical.java
-src/main/java/org/clinique/metier/Etat.java
-src/main/java/org/clinique/metier/Facture.java
-src/main/java/org/clinique/metier/Genre.java
-src/main/java/org/clinique/metier/Infirmier.java
-src/main/java/org/clinique/metier/Medecin.java
-src/main/java/org/clinique/metier/Patient.java
-src/main/java/org/clinique/metier/RendezVous.java
-src/main/java/org/clinique/metier/Status.java
-src/main/resources/Logo.png
-src/main/resources/org/clinique/AdminPanelView.fxml
-src/main/resources/org/clinique/AiAssistantView.fxml
-src/main/resources/org/clinique/AuthenticationView.fxml
-src/main/resources/org/clinique/ChambreView.fxml
-src/main/resources/org/clinique/DashboardView.fxml
-src/main/resources/org/clinique/DossierMedicalView.fxml
-src/main/resources/org/clinique/FactureView.fxml
-src/main/resources/org/clinique/InfirmierView.fxml
-src/main/resources/org/clinique/MedecinView.fxml
-src/main/resources/org/clinique/PatientView.fxml
-src/main/resources/org/clinique/RendezVousView.fxml
-src/main/resources/org/clinique/SettingsView.fxml
-src/main/resources/org/clinique/css/authentication.css
+## Limitations
+The chat feature is a basic API integration, not a clinically validated assistant. Replace manual JSON construction with serialization, review error handling, secure credential storage and ensure all demonstration data is synthetic.
