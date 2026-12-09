@@ -19,4 +19,4 @@ The historical UI is retained for code review and may be launched using `mvn jav
 
 ## Validation
 
-Maven tests cover offline behavior, fixed prompt selection, response parsing, malformed responses and failure fallback. The build workflow runs Maven verify. See [CI](https://github.com/aminegumi/ai-hospital-management/actions) for observed results. This is a focused engineering demo; the historical full application and clinical functionality are not verified.
+Maven tests cover offline behavior, fixed prompt selection, response parsing, malformed responses and failure fallback. The build workflow runs Maven verify. [Verified Maven run](https://github.com/aminegumi/ai-hospital-management/actions/runs/48355265771): four tests passed, zero failures, errors or skips; [PR #3](https://github.com/aminegumi/ai-hospital-management/pull/3) merged. The JavaFX window itself has not been exercised by automated GUI tests. This is a focused engineering demo; the historical full application and clinical functionality are not verified.
