@@ -12,7 +12,7 @@ Inspect [pom.xml](pom.xml) and src/main/java/org/clinique/. Configure a local de
 
 ## Automated build
 
-The [Maven build workflow](https://github.com/aminegumi/Hospital-Mamagement/actions/workflows/build.yml) uses JDK 23 and runs `mvn --batch-mode verify`. The chat client reads `OPENAI_API_KEY` from the process environment and serializes JSON using Jackson.
+The [Maven build workflow](https://github.com/aminegumi/ai-hospital-management/actions/workflows/build.yml) uses JDK 23 and runs `mvn --batch-mode verify`. The chat client reads `OPENAI_API_KEY` from the process environment and serializes JSON using Jackson.
 
 A successful Maven build does not verify the live API, database connectivity, or medical functionality. For local setup, use a synthetic demonstration database and set the API key privately in your shell.
 
