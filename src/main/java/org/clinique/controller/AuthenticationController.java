@@ -18,7 +18,7 @@ import java.net.URL;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.PreparedStatement;
 import java.util.ResourceBundle;
 
 public class AuthenticationController implements Initializable {
@@ -34,7 +34,7 @@ public class AuthenticationController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-            ComboBox.setItems(FXCollections.observableArrayList("Administrateur", "Infirmier", "Medecin"));
+            ComboBox.setItems(FXCollections.observableArrayList("Administrateur"));
     }
 
     @FXML
@@ -48,87 +48,30 @@ public class AuthenticationController implements Initializable {
         String username = usernameField.getText();
         String password = passwordField.getText();
         String selectedRole = ComboBox.getValue();
-        if (username.isEmpty() || password.isEmpty() || selectedRole.isEmpty()) {
+        if (username.isEmpty() || password.isEmpty() || selectedRole == null || selectedRole.isEmpty()) {
             showAlert("Error", "Please fill in all fields.");
             return;
         }
-        switch (selectedRole) {
-            case "Administrateur":
-                validateAdministrateur(username, password);
-                break;
-            case "Infirmier":
-                validateInfirmier(username, password);
-                break;
-            case "Medecin":
-                validateMedecin(username, password);
-                break;
-            default:
-                showAlert("Error", "Invalid role selected.");
-                break;
+        // The historical screens have no role isolation. Permit only the local legacy admin.
+        if (!"Administrateur".equals(selectedRole)) {
+            showAlert("Error", "Legacy staff access is not available.");
+            return;
         }
-    }
-
-    private void validateAdministrateur(String username, String password) throws SQLException {
-        DatabaseUtil conn = new DatabaseUtil();
-        Connection connection = conn.getConnection();
-        String verifyLogin = "SELECT count(1) FROM administrateur WHERE username='" + username + "' AND password='" + password + "'";
-        try {
-            Statement stmt = connection.createStatement();
-            ResultSet query = stmt.executeQuery(verifyLogin);
-            while (query.next()) {
-                if (query.getInt(1) == 1) {
-                    navigateToDashboard(username);
-                } else {
-                    showAlert("Error", "Invalid Username or Password.");
-                }
+        try (Connection connection = DatabaseUtil.getConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     "SELECT count(1) FROM administrateur WHERE username = ? AND password = ?")) {
+            statement.setString(1, username);
+            statement.setString(2, password);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next() && result.getInt(1) == 1) navigateToDashboard(username);
+                else showAlert("Error", "Invalid username or password.");
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void validateInfirmier(String email, String password) throws SQLException {
-        DatabaseUtil conn = new DatabaseUtil();
-        Connection connection = conn.getConnection();
-        String verifyLogin = "SELECT count(1) FROM infirmier WHERE email='" + email + "' AND password='" + password + "'";
-        try {
-            Statement stmt = connection.createStatement();
-            ResultSet query = stmt.executeQuery(verifyLogin);
-            while (query.next()) {
-                if (query.getInt(1) == 1) {
-                    navigateToDashboard(email);
-                } else {
-                    showAlert("Error", "Invalid Email or Password.");
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException ex) {
+            showAlert("Error", "Local demo database unavailable.");
         } finally {
-            connection.close();
+            passwordField.clear();
         }
     }
-
-    private void validateMedecin(String email, String password) throws SQLException {
-        DatabaseUtil conn = new DatabaseUtil();
-        Connection connection = conn.getConnection();
-        String verifyLogin = "SELECT count(1) FROM medecin WHERE email='" + email + "' AND password='" + password + "'";
-        try {
-            Statement stmt = connection.createStatement();
-            ResultSet query = stmt.executeQuery(verifyLogin);
-            while (query.next()) {
-                if (query.getInt(1) == 1) {
-                    navigateToDashboard(email);
-                } else {
-                    showAlert("Error", "Invalid Email or Password.");
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            connection.close();
-        }
-    }
-
 
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);

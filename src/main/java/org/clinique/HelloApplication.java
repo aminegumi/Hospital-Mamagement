@@ -9,12 +9,14 @@ import javafx.stage.Stage;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/clinique/AuthenticationView.fxml"));
+        boolean legacy = getParameters().getRaw().contains("--legacy-admin");
+        String view = legacy ? "AuthenticationView.fxml" : "AiAssistantView.fxml";
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/clinique/" + view));
         Parent root = loader.load();
         Scene scene = new Scene(root);
         primaryStage.setScene(scene);
         primaryStage.centerOnScreen();
-        primaryStage.setTitle("Log in");
+        primaryStage.setTitle(legacy ? "Legacy local admin — synthetic data only" : "Hospital Engineering Demo");
         primaryStage.show();
     }
 
