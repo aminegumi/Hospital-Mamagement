@@ -1,20 +1,22 @@
-# AI-Assisted Hospital Management System
+# Hospital Management — Engineering Demo
 
-Educational desktop application for hospital management, combining JavaFX, JDBC/MySQL and a basic OpenAI API integration. Not intended for actual patient care or processing real patient data.
+Educational JavaFX/JDBC application with historical patient, staff, room, medical record, appointment and billing screens. The default launcher is now an isolated engineering assistant with two fixed fictional software scenarios. Do not use real patient data or this application for clinical decisions.
 
-## Features
-- Patient, physician, nurse, room, medical record, appointment and billing modules.
-- JavaFX controllers and FXML views, DAO layer and database utilities.
-- Chat interface using OkHttp and an OpenAI API request.
+## Run the standalone demo
 
-## Development
-Inspect [pom.xml](pom.xml) and src/main/java/org/clinique/. Configure a local demo database and use environment variables for API credentials. Do not embed keys in source. Setup, database schema and model availability require verification.
+With JDK 23 and Maven:
 
-## Automated build
+```bash
+mvn clean verify
+mvn javafx:run
+```
 
-The [Maven build workflow](https://github.com/aminegumi/ai-hospital-management/actions/workflows/build.yml) uses JDK 23 and runs `mvn --batch-mode verify`. The chat client reads `OPENAI_API_KEY` from the process environment and serializes JSON using Jackson.
+No database or key is needed. The assistant labels deterministic offline responses separately from provider responses and fallback results. The historical arbitrary-text chat is retired. Optional live integration requires CLINIC_DEMO_LLM_ENABLED=true, OPENAI_API_KEY and CLINIC_DEMO_MODEL in the process environment. Only predefined software prompts are transmitted; no account or record is passed. The provider path is tested with a mock, not a live API.
 
-A successful Maven build does not verify the live API, database connectivity, or medical functionality. For local setup, use a synthetic demonstration database and set the API key privately in your shell.
+## Historical application
 
-## Limitations
-The chat feature is a basic API integration, not a clinically validated assistant. Expand automated coverage, review error handling and ensure all demonstration data is synthetic.
+The historical UI is retained for code review and may be launched using `mvn javafx:run -Djavafx.args=--legacy-admin` only with a disposable synthetic MySQL database. Configure CLINIC_DB_URL, CLINIC_DB_USER and CLINIC_DB_PASSWORD in the local environment. The historical database schema is not supplied or validated. Login uses a parameterized query; staff roles are disabled because the historical screens do not isolate permissions. Historical plaintext password storage and other DAO/authorization limitations remain. Never use real data or reuse credentials. Previously committed credentials, if used elsewhere, must be rotated.
+
+## Validation
+
+Maven tests cover offline behavior, fixed prompt selection, response parsing, malformed responses and failure fallback. The build workflow runs Maven verify. See [CI](https://github.com/aminegumi/ai-hospital-management/actions) for observed results. This is a focused engineering demo; the historical full application and clinical functionality are not verified.
